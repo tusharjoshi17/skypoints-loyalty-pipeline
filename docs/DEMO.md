@@ -436,8 +436,8 @@ grep -rn "STALE_MEMBER_THRESHOLD_DAYS\|> 90" src tests sql
 ```
 1. Test first in `tests/test_staging.py` → update the boundary pair:
    ```python
-   (date(2023, 11, 16), False),  # exactly 60 days -> not stale
-   (date(2023, 11, 15), True),   # 61 days -> stale
+   ((date(2023, 11, 16), False),)  # exactly 60 days -> not stale
+   ((date(2023, 11, 15), True),)  # 61 days -> stale
    ```
 2. `src/skypoints/layout.py` → `STALE_MEMBER_THRESHOLD_DAYS = 60`
 3. SQL: `07_stage_members.sql` and the view in `05_core.sql` → `> 90` → `> 60`
